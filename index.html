@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goal Setting PLAYBOOK | Interactive Workbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Roca Two';
+            src: local('Arial Black'), local('Impact');
+            font-weight: 900;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-cream: #efebe5;
+            --headline-green: #1a3c24;
+            --copy-dark: #232529;
+            --accent-blue: #0015ff;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--copy-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Arial Black', 'Impact', sans-serif;
+            font-weight: 900;
+            color: #0008f1;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            line-height: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        /* Header */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 21, 255, 0.03) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        .intro-text {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            max-width: 700px;
+            margin: 2rem auto;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--accent-blue);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 21, 255, 0.3);
+        }
+
+        /* Progress Indicator */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-blue);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Step Navigation */
+        .step-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .step-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(26, 60, 36, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .step-indicator.active {
+            background: var(--accent-blue);
+            transform: scale(1.5);
+        }
+
+        /* Section Styles */
+        .section {
+            min-height: 100vh;
+            padding: 4rem 0;
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-intro {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Values Selection */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .value-card {
+            padding: 1.5rem;
+            background: var(--white);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 21, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .value-card:hover::before {
+            opacity: 1;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-card.selected {
+            background: var(--accent-blue);
+            color: var(--white);
+            border-color: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        .value-card.selected::before {
+            opacity: 0;
+        }
+
+        /* Goals Input */
+        .goals-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .goal-column {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .goal-column h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-blue);
+        }
+
+        .goal-input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 2px solid rgba(26, 60, 36, 0.1);
+            border-radius: 8px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-cream);
+        }
+
+        .goal-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 21, 255, 0.1);
+        }
+
+        textarea.goal-input {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .add-goal-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--headline-green);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .add-goal-btn:hover {
+            background: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Assessment Grid */
+        .assessment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .assessment-column {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            min-height: 400px;
+        }
+
+        .assessment-column h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Todo List */
+        .todo-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        /* Kanban Board Styles */
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .kanban-column {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+        }
+
+        .kanban-column h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #0008f1;
+        }
+
+        .kanban-goals {
+            min-height: 200px;
+            padding: 1rem;
+            background: var(--bg-cream);
+            border-radius: 8px;
+            border: 2px dashed rgba(0, 8, 241, 0.2);
+        }
+
+        .kanban-goals.drag-over {
+            background: rgba(0, 8, 241, 0.1);
+            border-color: #0008f1;
+        }
+
+        .draggable-goal {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: var(--white);
+            border-radius: 8px;
+            border-left: 4px solid #0008f1;
+            cursor: move;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .draggable-goal:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .draggable-goal.dragging {
+            opacity: 0.5;
+            transform: rotate(2deg);
+        }
+
+        .kanban-item {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: var(--white);
+            border-radius: 8px;
+            border-left: 4px solid #0008f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .kanban-item:hover {
+            transform: translateX(3px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .kanban-item-text {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        .kanban-item-delete {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: #dc2626;
+            padding: 0.2rem 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .kanban-item-delete:hover {
+            transform: scale(1.2);
+        }
+
+        .unassigned-goals {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .unassigned-goals h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .kanban-board {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Todo List */
+        .todo-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .todo-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .todo-column {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .todo-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            padding: 0.8rem;
+            background: var(--bg-cream);
+            border-radius: 8px;
+        }
+
+        .todo-item input[type="checkbox"] {
+            margin-top: 0.3rem;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .todo-text {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            gap: 1rem;
+        }
+
+        .nav-button {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-button.prev {
+            background: var(--white);
+            color: var(--headline-green);
+            border: 2px solid var(--headline-green);
+        }
+
+        .nav-button.next, .nav-button.download {
+            background: var(--accent-blue);
+            color: var(--white);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Summary Section */
+        .summary-grid {
+            display: grid;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .summary-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .value-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .value-tag {
+            padding: 0.5rem 1.5rem;
+            background: var(--accent-blue);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .goal-list {
+            list-style: none;
+        }
+
+        .goal-list li {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: var(--bg-cream);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .goal-list strong {
+            display: block;
+            color: var(--headline-green);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Export Buttons */
+        .export-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .export-btn {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .export-btn.pdf {
+            background: var(--headline-green);
+            color: var(--white);
+        }
+
+        .export-btn.png {
+            background: var(--accent-blue);
+            color: var(--white);
+        }
+
+        .export-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(239, 235, 229, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(0, 21, 255, 0.1);
+            border-top-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .goals-columns,
+            .assessment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        /* Print Styles for PDF Export */
+        @media print {
+            .nav-buttons,
+            .export-buttons,
+            .step-nav,
+            .progress-bar,
+            .cta-button {
+                display: none !important;
+            }
+
+            .section {
+                display: block !important;
+                opacity: 1 !important;
+                page-break-after: always;
+                min-height: auto;
+            }
+
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero section active" id="step0">
+            <div class="hero-content">
+                <div class="tagline">PLAYBOOK SERIES</div>
+                <h1>GOAL<br>SETTING LAB</h1>
+                <p class="intro-text">
+                    <strong>Inhale opportunity. Exhale imposter syndrome.</strong><br>
+                    Let's transform your aspirations into actionable goals.
+                </p>
+                <button class="cta-button" onclick="nextStep()">Let's Do This</button>
+            </div>
+        </section>
+
+        <!-- Step 1: Define Values -->
+        <section class="section" id="step1">
+            <div class="section-intro">
+                <h2>Step 1: Define Your Values</h2>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">
+                    Choose 3 core values that guide your behavior, decisions, and priorities.
+                    <br><strong>These are your WHY.</strong>
+                </p>
+            </div>
+
+            <div class="values-grid" id="valuesGrid">
+                <!-- Values will be populated by JavaScript -->
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: var(--white); border-radius: 12px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Or Add Your Own Values</h3>
+                <input type="text" id="customValueInput" class="goal-input" 
+                    placeholder="Type your custom value and press Enter"
+                    onkeypress="handleCustomValue(event)"
+                    style="margin-bottom: 0.5rem;">
+                <p style="font-size: 0.9rem; color: #666;">Maximum 3 values total</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="font-size: 1.1rem; font-weight: 700;">
+                    Selected Values: <span id="selectedCount">0</span>/3
+                </p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-button prev" onclick="prevStep()">← Back</button>
+                <button class="nav-button next" id="valuesNext" onclick="nextStep()" disabled>Next →</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Determine Goals -->
+        <section class="section" id="step2">
+            <div class="section-intro">
+                <h2>Step 2: Determine Your Goals</h2>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">
+                    Determine your goals: personal, professional, financial, mental, social, health.
+                </p>
+            </div>
+
+            <div style="max-width: 800px; margin: 3rem auto;">
+                <div class="goal-column">
+                    <h3 style="text-align: center;">Your Goals</h3>
+                    <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+                        Add all your goals across different areas of life
+                    </p>
+                    <div id="allGoalsList">
+                        <input type="text" class="goal-input" id="newGoalInput"
+                            placeholder="Enter a goal (e.g., 'Run a 5k marathon', 'Launch my business', 'Pay off debt')"
+                            onkeypress="handleGeneralGoalInput(event)">
+                    </div>
+                    <button class="add-goal-btn" onclick="addGeneralGoal()">+ Add Goal</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-button prev" onclick="prevStep()">← Back</button>
+                <button class="nav-button next" onclick="nextStep()">Next →</button>
+            </div>
+        </section>
+
+        <!-- Step 3: Value-Based Goals (Drag and Drop) -->
+        <section class="section" id="step3">
+            <div class="section-intro">
+                <h2>Step 3: Value-Based Goals</h2>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">
+                    Determine which goals align with your values. Group your goals under each value bucket to understand the why for your goals.
+                </p>
+            </div>
+
+            <div class="kanban-board" id="kanbanBoard">
+                <!-- Kanban columns will be populated by JavaScript -->
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-button prev" onclick="prevStep()">← Back</button>
+                <button class="nav-button next" onclick="nextStep()">Next →</button>
+            </div>
+        </section>
+
+        <!-- Step 4: The Assessment -->
+        <section class="section" id="step4">
+            <div class="section-intro">
+                <h2>Step 4: The Assessment</h2>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">
+                    What habits do you need to start, stop, and continue doing to achieve these goals?
+                </p>
+            </div>
+
+            <div class="kanban-board" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="kanban-column">
+                    <h3 style="color: #16a34a;">START</h3>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">
+                        New actions, habits, or thoughts to begin
+                    </p>
+                    <div class="kanban-goals" id="start-goals">
+                        <!-- Start items will be added here -->
+                    </div>
+                    <input type="text" class="goal-input" id="startItemInput" 
+                        placeholder="Add a habit to start..."
+                        onkeypress="handleKanbanInput(event, 'start')"
+                        style="margin-top: 1rem;">
+                    <button class="add-goal-btn" onclick="addKanbanItem('start')" style="margin-top: 0.5rem;">+ Add</button>
+                </div>
+
+                <div class="kanban-column">
+                    <h3 style="color: #dc2626;">STOP</h3>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">
+                        Behaviors, thoughts, or environments to eliminate
+                    </p>
+                    <div class="kanban-goals" id="stop-goals">
+                        <!-- Stop items will be added here -->
+                    </div>
+                    <input type="text" class="goal-input" id="stopItemInput" 
+                        placeholder="Add a habit to stop..."
+                        onkeypress="handleKanbanInput(event, 'stop')"
+                        style="margin-top: 1rem;">
+                    <button class="add-goal-btn" onclick="addKanbanItem('stop')" style="margin-top: 0.5rem;">+ Add</button>
+                </div>
+
+                <div class="kanban-column">
+                    <h3 style="color: #0015ff;">CONTINUE</h3>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">
+                        What's already working that you'll maintain
+                    </p>
+                    <div class="kanban-goals" id="continue-goals">
+                        <!-- Continue items will be added here -->
+                    </div>
+                    <input type="text" class="goal-input" id="continueItemInput" 
+                        placeholder="Add a habit to continue..."
+                        onkeypress="handleKanbanInput(event, 'continue')"
+                        style="margin-top: 1rem;">
+                    <button class="add-goal-btn" onclick="addKanbanItem('continue')" style="margin-top: 0.5rem;">+ Add</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-button prev" onclick="prevStep()">← Back</button>
+                <button class="nav-button next" onclick="nextStep()">Next →</button>
+            </div>
+        </section>
+
+        <!-- Step 5: Automate, Delegate, Eliminate -->
+        <section class="section" id="step5">
+            <div class="section-intro">
+                <h2>Step 5: Take Action</h2>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">
+                    Identify resources and strategies to achieve your goal.
+                </p>
+            </div>
+
+            <div class="kanban-board" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="kanban-column">
+                    <h3 style="color: #7c3aed;">AUTOMATE</h3>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">
+                        SaaS/Apps, Events, Courses, Habits
+                    </p>
+                    <div class="kanban-goals" id="automate-goals">
+                        <!-- Automate items will be added here -->
+                    </div>
+                    <input type="text" class="goal-input" id="automateItemInput" 
+                        placeholder="Add tools or systems to automate..."
+                        onkeypress="handleKanbanInput(event, 'automate')"
+                        style="margin-top: 1rem;">
+                    <button class="add-goal-btn" onclick="addKanbanItem('automate')" style="margin-top: 0.5rem;">+ Add</button>
+                </div>
+
+                <div class="kanban-column">
+                    <h3 style="color: #ea580c;">DELEGATE</h3>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">
+                        Mentors, Coaches, Communities
+                    </p>
+                    <div class="kanban-goals" id="delegate-goals">
+                        <!-- Delegate items will be added here -->
+                    </div>
+                    <input type="text" class="goal-input" id="delegateItemInput" 
+                        placeholder="Add who can help or what to outsource..."
+                        onkeypress="handleKanbanInput(event, 'delegate')"
+                        style="margin-top: 1rem;">
+                    <button class="add-goal-btn" onclick="addKanbanItem('delegate')" style="margin-top: 0.5rem;">+ Add</button>
+                </div>
+
+                <div class="kanban-column">
+                    <h3 style="color: #dc2626;">ELIMINATE</h3>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">
+                        Distractions, Time-wasters
+                    </p>
+                    <div class="kanban-goals" id="eliminate-goals">
+                        <!-- Eliminate items will be added here -->
+                    </div>
+                    <input type="text" class="goal-input" id="eliminateItemInput" 
+                        placeholder="Add unnecessary activities to remove..."
+                        onkeypress="handleKanbanInput(event, 'eliminate')"
+                        style="margin-top: 1rem;">
+                    <button class="add-goal-btn" onclick="addKanbanItem('eliminate')" style="margin-top: 0.5rem;">+ Add</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-button prev" onclick="prevStep()">← Back</button>
+                <button class="nav-button next" onclick="nextStep()">Next →</button>
+            </div>
+        </section>
+
+        <!-- Step 6: Have To, Need To, Want To -->
+        <section class="section" id="step6">
+            <div class="section-intro">
+                <h2>Step 6: Follow Through</h2>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">
+                    What can you do this week to set you up for success and gain momentum? This is the anti-anxiety to-do list you can create daily to prioritize your tasks.
+                </p>
+            </div>
+
+            <div class="todo-columns">
+                <div class="todo-column">
+                    <h3 style="color: #dc2626;">HAVE TO</h3>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem; font-style: italic; color: #666;">
+                        Urgent and important. You have full control.
+                    </p>
+                    <p style="margin-bottom: 1rem; font-size: 0.85rem; font-weight: 700; color: #dc2626;">
+                        Max 3 items - Pick the BIG tasks that move you forward this week
+                    </p>
+                    <div class="kanban-goals" id="haveto-goals" style="min-height: 200px;">
+                        <!-- Have To items will be added here -->
+                    </div>
+                    <input type="text" class="goal-input" id="havetoItemInput" 
+                        placeholder="Add urgent task..."
+                        onkeypress="handleKanbanInput(event, 'haveto')"
+                        style="margin-top: 1rem;">
+                    <button class="add-goal-btn" id="havetoAddBtn" onclick="addKanbanItem('haveto')" style="margin-top: 0.5rem;">+ Add</button>
+                </div>
+
+                <div class="todo-column">
+                    <h3 style="color: #0015ff;">NEED TO</h3>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem; font-style: italic; color: #666;">
+                        Necessary, but not urgent.
+                    </p>
+                    <div class="kanban-goals" id="needto-goals" style="min-height: 200px;">
+                        <!-- Need To items will be added here -->
+                    </div>
+                    <input type="text" class="goal-input" id="needtoItemInput" 
+                        placeholder="Add necessary task..."
+                        onkeypress="handleKanbanInput(event, 'needto')"
+                        style="margin-top: 1rem;">
+                    <button class="add-goal-btn" onclick="addKanbanItem('needto')" style="margin-top: 0.5rem;">+ Add</button>
+                </div>
+
+                <div class="todo-column">
+                    <h3 style="color: #16a34a;">WANT TO</h3>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem; font-style: italic; color: #666;">
+                        Necessary, but flexible.
+                    </p>
+                    <div class="kanban-goals" id="wantto-goals" style="min-height: 200px;">
+                        <!-- Want To items will be added here -->
+                    </div>
+                    <input type="text" class="goal-input" id="wanttoItemInput" 
+                        placeholder="Add flexible task..."
+                        onkeypress="handleKanbanInput(event, 'wantto')"
+                        style="margin-top: 1rem;">
+                    <button class="add-goal-btn" onclick="addKanbanItem('wantto')" style="margin-top: 0.5rem;">+ Add</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-button prev" onclick="prevStep()">← Back</button>
+                <button class="nav-button next" onclick="nextStep()">Next →</button>
+            </div>
+        </section>
+
+        <!-- Step 7: Summary -->
+        <section class="section" id="step7">
+            <div class="section-intro">
+                <h2>Your Goal Setting Playbook</h2>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">
+                    Growth is uncomfortable because you've never been here before.
+                </p>
+            </div>
+
+            <div class="summary-grid" id="summaryContent">
+                <!-- Summary will be populated by JavaScript -->
+            </div>
+
+            <div class="export-buttons">
+                <button class="export-btn pdf" onclick="exportToPDF()">📄 Download PDF</button>
+                <button class="export-btn png" onclick="exportToPNG()">🖼️ Download PNG</button>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-button prev" onclick="prevStep()">← Back</button>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem; padding: 2rem; background: var(--white); border-radius: 12px;">
+                <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+                    Let's connect <strong>@umamakibria</strong>
+                </p>
+                <p style="font-size: 1rem;">
+                    For more learn & play events <strong>@playsocialclub</strong>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Step Navigation -->
+    <div class="step-nav" id="stepNav">
+        <!-- Step indicators will be populated by JavaScript -->
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        // Data storage
+        const workbookData = {
+            values: [],
+            allGoals: [],
+            goals: {},
+            assessment: {
+                start: [],
+                stop: [],
+                continue: []
+            },
+            action: {
+                automate: [],
+                delegate: [],
+                eliminate: []
+            },
+            followThrough: {
+                haveTo: [],
+                needTo: [],
+                wantTo: []
+            }
+        };
+
+        // Values list
+        const valuesList = [
+            'Accountability', 'Achievement', 'Ambition', 'Awareness', 'Boldness', 'Bravery',
+            'Calmness', 'Candor', 'Caring', 'Challenge', 'Character', 'Collaboration',
+            'Commitment', 'Communication', 'Community', 'Competence', 'Competition', 'Composure',
+            'Confidence', 'Consistency', 'Courage', 'Decisiveness', 'Determination', 'Efficiency',
+            'Empowerment', 'Excellence', 'Family', 'Fierce', 'Fortitude', 'Gratitude',
+            'Growth', 'Individuality', 'Innovative', 'Integrity', 'Intensity', 'Kindness',
+            'Leadership', 'Learning', 'Mastery', 'Mindfulness', 'Openness', 'Passion',
+            'Professionalism', 'Resilience', 'Respect', 'Responsibility', 'Teamwork', 'Trust'
+        ];
+
+        // Current step
+        let currentStep = 0;
+        const totalSteps = 7;
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            populateValues();
+            createStepIndicators();
+            updateProgress();
+        });
+
+        // Populate values grid
+        function populateValues() {
+            const grid = document.getElementById('valuesGrid');
+            valuesList.forEach(value => {
+                const card = document.createElement('div');
+                card.className = 'value-card';
+                card.textContent = value;
+                card.onclick = () => toggleValue(value, card);
+                grid.appendChild(card);
+            });
+        }
+
+        // Toggle value selection
+        function toggleValue(value, element) {
+            const index = workbookData.values.indexOf(value);
+            
+            if (index > -1) {
+                workbookData.values.splice(index, 1);
+                element.classList.remove('selected');
+            } else {
+                if (workbookData.values.length < 3) {
+                    workbookData.values.push(value);
+                    element.classList.add('selected');
+                } else {
+                    alert('You can only select 3 values. Deselect one to choose another.');
+                    return;
+                }
+            }
+            
+            updateSelectedCount();
+        }
+
+        // Handle custom value input
+        function handleCustomValue(event) {
+            if (event.key === 'Enter') {
+                const input = document.getElementById('customValueInput');
+                const value = input.value.trim();
+                
+                if (value && workbookData.values.length < 3) {
+                    // Add as custom value
+                    if (!workbookData.values.includes(value)) {
+                        workbookData.values.push(value);
+                        
+                        // Create a card for it
+                        const grid = document.getElementById('valuesGrid');
+                        const card = document.createElement('div');
+                        card.className = 'value-card selected';
+                        card.textContent = value;
+                        card.onclick = () => toggleValue(value, card);
+                        grid.appendChild(card);
+                        
+                        input.value = '';
+                        updateSelectedCount();
+                    } else {
+                        alert('This value is already selected.');
+                    }
+                } else if (workbookData.values.length >= 3) {
+                    alert('You can only select 3 values. Deselect one to add a custom value.');
+                }
+            }
+        }
+
+        // Update selected count
+        function updateSelectedCount() {
+            document.getElementById('selectedCount').textContent = workbookData.values.length;
+            document.getElementById('valuesNext').disabled = workbookData.values.length !== 3;
+            
+            if (workbookData.values.length === 3) {
+                // Initialize goals structure for kanban
+                workbookData.values.forEach(value => {
+                    if (!workbookData.goals[value]) {
+                        workbookData.goals[value] = [];
+                    }
+                });
+            }
+        }
+
+        // Handle general goal input
+        function handleGeneralGoalInput(event) {
+            if (event.key === 'Enter') {
+                addGeneralGoal();
+            }
+        }
+
+        // Add general goal
+        function addGeneralGoal() {
+            const input = document.getElementById('newGoalInput');
+            const goalText = input.value.trim();
+            
+            if (goalText) {
+                workbookData.allGoals.push(goalText);
+                
+                const container = document.getElementById('allGoalsList');
+                const goalDiv = document.createElement('div');
+                goalDiv.className = 'goal-item';
+                goalDiv.style.cssText = 'padding: 0.8rem; margin-bottom: 0.5rem; background: var(--bg-cream); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #0008f1;';
+                goalDiv.innerHTML = `
+                    <span>${goalText}</span>
+                    <button onclick="removeGeneralGoal(${workbookData.allGoals.length - 1})" 
+                        style="background: none; border: none; cursor: pointer; font-size: 1.2rem; color: #dc2626;">×</button>
+                `;
+                
+                container.insertBefore(goalDiv, input);
+                input.value = '';
+            }
+        }
+
+        // Remove general goal
+        function removeGeneralGoal(index) {
+            workbookData.allGoals.splice(index, 1);
+            renderGeneralGoals();
+        }
+
+        // Render general goals
+        function renderGeneralGoals() {
+            const container = document.getElementById('allGoalsList');
+            const input = document.getElementById('newGoalInput');
+            
+            // Clear existing goals but keep input
+            container.innerHTML = '';
+            container.appendChild(input);
+            
+            // Re-render all goals
+            workbookData.allGoals.forEach((goal, index) => {
+                const goalDiv = document.createElement('div');
+                goalDiv.className = 'goal-item';
+                goalDiv.style.cssText = 'padding: 0.8rem; margin-bottom: 0.5rem; background: var(--bg-cream); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #0008f1;';
+                goalDiv.innerHTML = `
+                    <span>${goal}</span>
+                    <button onclick="removeGeneralGoal(${index})" 
+                        style="background: none; border: none; cursor: pointer; font-size: 1.2rem; color: #dc2626;">×</button>
+                `;
+                container.insertBefore(goalDiv, input);
+            });
+        }
+
+        // Populate kanban board
+        function populateKanbanBoard() {
+            const board = document.getElementById('kanbanBoard');
+            board.innerHTML = '';
+            
+            // Create unassigned goals section
+            const unassignedSection = document.createElement('div');
+            unassignedSection.className = 'unassigned-goals';
+            unassignedSection.innerHTML = `
+                <h3>Unassigned Goals</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Drag your goals to the value columns below</p>
+                <div class="kanban-goals" id="unassigned-goals" data-value="unassigned">
+                    ${workbookData.allGoals.map((goal, index) => {
+                        // Check if goal is already assigned
+                        let isAssigned = false;
+                        Object.values(workbookData.goals).forEach(goals => {
+                            if (goals.includes(goal)) isAssigned = true;
+                        });
+                        
+                        if (!isAssigned) {
+                            return `<div class="draggable-goal" draggable="true" data-goal="${goal}">${goal}</div>`;
+                        }
+                        return '';
+                    }).join('')}
+                </div>
+            `;
+            board.appendChild(unassignedSection);
+            
+            // Create columns for each value
+            const columnsContainer = document.createElement('div');
+            columnsContainer.className = 'kanban-board';
+            
+            workbookData.values.forEach(value => {
+                const column = document.createElement('div');
+                column.className = 'kanban-column';
+                column.innerHTML = `
+                    <h3>${value}</h3>
+                    <div class="kanban-goals" data-value="${value}">
+                        ${(workbookData.goals[value] || []).map(goal => 
+                            `<div class="draggable-goal" draggable="true" data-goal="${goal}">${goal}</div>`
+                        ).join('')}
+                    </div>
+                `;
+                columnsContainer.appendChild(column);
+            });
+            
+            board.appendChild(columnsContainer);
+            
+            // Setup drag and drop
+            setupDragAndDrop();
+        }
+
+        // Setup drag and drop functionality
+        function setupDragAndDrop() {
+            const draggableGoals = document.querySelectorAll('.draggable-goal');
+            const dropZones = document.querySelectorAll('.kanban-goals');
+            
+            draggableGoals.forEach(goal => {
+                goal.addEventListener('dragstart', handleDragStart);
+                goal.addEventListener('dragend', handleDragEnd);
+            });
+            
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', handleDragOver);
+                zone.addEventListener('drop', handleDrop);
+                zone.addEventListener('dragleave', handleDragLeave);
+            });
+        }
+
+        let draggedElement = null;
+
+        function handleDragStart(e) {
+            draggedElement = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', this.innerHTML);
+        }
+
+        function handleDragEnd(e) {
+            this.classList.remove('dragging');
+        }
+
+        function handleDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+            this.classList.add('drag-over');
+            return false;
+        }
+
+        function handleDragLeave(e) {
+            this.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+            
+            this.classList.remove('drag-over');
+            
+            if (draggedElement) {
+                const goalText = draggedElement.getAttribute('data-goal');
+                const targetValue = this.getAttribute('data-value');
+                
+                // Remove from all value arrays
+                Object.keys(workbookData.goals).forEach(key => {
+                    const index = workbookData.goals[key].indexOf(goalText);
+                    if (index > -1) {
+                        workbookData.goals[key].splice(index, 1);
+                    }
+                });
+                
+                // Add to target value if not unassigned
+                if (targetValue !== 'unassigned') {
+                    if (!workbookData.goals[targetValue]) {
+                        workbookData.goals[targetValue] = [];
+                    }
+                    workbookData.goals[targetValue].push(goalText);
+                }
+                
+                // Re-render kanban board
+                populateKanbanBoard();
+                populateGoalSelect();
+            }
+            
+            return false;
+        }
+
+        // Populate goal select
+        function populateGoalSelect() {
+            // This function is no longer needed but kept for compatibility
+        }
+
+        // Kanban item management functions
+        function handleKanbanInput(event, category) {
+            if (event.key === 'Enter') {
+                addKanbanItem(category);
+            }
+        }
+
+        function addKanbanItem(category) {
+            const input = document.getElementById(`${category}ItemInput`);
+            if (!input) return;
+            
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Check if it's haveTo and already has 3 items
+            if (category === 'haveto' && workbookData.followThrough.haveTo.length >= 3) {
+                alert('You can only have 3 "Have To" tasks! Focus on the BIG tasks that will move you forward this week. Consider moving items to "Need To" or "Want To" instead.');
+                return;
+            }
+
+            // Add to appropriate data structure
+            if (category === 'start' || category === 'stop' || category === 'continue') {
+                workbookData.assessment[category].push(text);
+            } else if (category === 'automate' || category === 'delegate' || category === 'eliminate') {
+                workbookData.action[category].push(text);
+            } else if (category === 'haveto' || category === 'needto' || category === 'wantto') {
+                const key = category === 'haveto' ? 'haveTo' : category === 'needto' ? 'needTo' : 'wantTo';
+                workbookData.followThrough[key].push(text);
+            }
+
+            input.value = '';
+            renderKanbanItems(category);
+
+            // Disable haveTo button if at max
+            if (category === 'haveto' && workbookData.followThrough.haveTo.length >= 3) {
+                const btn = document.getElementById('havetoAddBtn');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.5';
+                    btn.style.cursor = 'not-allowed';
+                }
+                const inputField = document.getElementById('havetoItemInput');
+                if (inputField) {
+                    inputField.disabled = true;
+                    inputField.placeholder = 'Max 3 items reached - reprioritize if needed';
+                }
+            }
+        }
+
+        function removeKanbanItem(category, index) {
+            // Remove from appropriate data structure
+            if (category === 'start' || category === 'stop' || category === 'continue') {
+                workbookData.assessment[category].splice(index, 1);
+            } else if (category === 'automate' || category === 'delegate' || category === 'eliminate') {
+                workbookData.action[category].splice(index, 1);
+            } else if (category === 'haveto' || category === 'needto' || category === 'wantto') {
+                const key = category === 'haveto' ? 'haveTo' : category === 'needto' ? 'needTo' : 'wantTo';
+                workbookData.followThrough[key].splice(index, 1);
+
+                // Re-enable haveTo button if below max
+                if (category === 'haveto' && workbookData.followThrough.haveTo.length < 3) {
+                    const btn = document.getElementById('havetoAddBtn');
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.style.opacity = '1';
+                        btn.style.cursor = 'pointer';
+                    }
+                    const inputField = document.getElementById('havetoItemInput');
+                    if (inputField) {
+                        inputField.disabled = false;
+                        inputField.placeholder = 'Add urgent task...';
+                    }
+                }
+            }
+
+            renderKanbanItems(category);
+        }
+
+        function renderKanbanItems(category) {
+            const container = document.getElementById(`${category}-goals`);
+            if (!container) return;
+
+            // Get the data
+            let items = [];
+            if (category === 'start' || category === 'stop' || category === 'continue') {
+                items = workbookData.assessment[category];
+            } else if (category === 'automate' || category === 'delegate' || category === 'eliminate') {
+                items = workbookData.action[category];
+            } else if (category === 'haveto' || category === 'needto' || category === 'wantto') {
+                const key = category === 'haveto' ? 'haveTo' : category === 'needto' ? 'needTo' : 'wantTo';
+                items = workbookData.followThrough[key];
+            }
+
+            // Render items
+            container.innerHTML = items.map((item, index) => `
+                <div class="kanban-item">
+                    <span class="kanban-item-text">${item}</span>
+                    <button class="kanban-item-delete" onclick="removeKanbanItem('${category}', ${index})">×</button>
+                </div>
+            `).join('');
+        }
+
+        // Generate summary
+        function generateSummary() {
+            const container = document.getElementById('summaryContent');
+            
+            let html = `
+                <div class="summary-card">
+                    <h3>Your Core Values</h3>
+                    <div class="value-tags">
+                        ${workbookData.values.map(v => `<span class="value-tag">${v}</span>`).join('')}
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Your Goals</h3>
+                    ${Object.entries(workbookData.goals).map(([value, goals]) => `
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="color: var(--accent-blue); margin-bottom: 1rem; font-size: 1.3rem;">${value}</h4>
+                            <ul class="goal-list">
+                                ${goals.map(g => `<li>${g}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Assessment section
+            if (workbookData.assessment.start.length > 0 || workbookData.assessment.stop.length > 0 || workbookData.assessment.continue.length > 0) {
+                html += `
+                    <div class="summary-card">
+                        <h3>Assessment: Start, Stop, Continue</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                            <div>
+                                <strong style="color: #16a34a; display: block; margin-bottom: 0.5rem;">START</strong>
+                                <ul style="list-style: none; padding: 0;">
+                                    ${workbookData.assessment.start.map(item => `<li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div>
+                                <strong style="color: #dc2626; display: block; margin-bottom: 0.5rem;">STOP</strong>
+                                <ul style="list-style: none; padding: 0;">
+                                    ${workbookData.assessment.stop.map(item => `<li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div>
+                                <strong style="color: #0015ff; display: block; margin-bottom: 0.5rem;">CONTINUE</strong>
+                                <ul style="list-style: none; padding: 0;">
+                                    ${workbookData.assessment.continue.map(item => `<li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Action plan section
+            if (workbookData.action.automate.length > 0 || workbookData.action.delegate.length > 0 || workbookData.action.eliminate.length > 0) {
+                html += `
+                    <div class="summary-card">
+                        <h3>Action Plan</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                            <div>
+                                <strong style="color: #7c3aed; display: block; margin-bottom: 0.5rem;">AUTOMATE</strong>
+                                <ul style="list-style: none; padding: 0;">
+                                    ${workbookData.action.automate.map(item => `<li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div>
+                                <strong style="color: #ea580c; display: block; margin-bottom: 0.5rem;">DELEGATE</strong>
+                                <ul style="list-style: none; padding: 0;">
+                                    ${workbookData.action.delegate.map(item => `<li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div>
+                                <strong style="color: #dc2626; display: block; margin-bottom: 0.5rem;">ELIMINATE</strong>
+                                <ul style="list-style: none; padding: 0;">
+                                    ${workbookData.action.eliminate.map(item => `<li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Follow through section
+            if (workbookData.followThrough.haveTo.length > 0 || workbookData.followThrough.needTo.length > 0 || workbookData.followThrough.wantTo.length > 0) {
+                html += `
+                    <div class="summary-card">
+                        <h3>Follow Through - This Week</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                            <div>
+                                <strong style="color: #dc2626; display: block; margin-bottom: 0.5rem;">HAVE TO</strong>
+                                <ul style="list-style: none; padding: 0;">
+                                    ${workbookData.followThrough.haveTo.map(item => `<li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div>
+                                <strong style="color: #0015ff; display: block; margin-bottom: 0.5rem;">NEED TO</strong>
+                                <ul style="list-style: none; padding: 0;">
+                                    ${workbookData.followThrough.needTo.map(item => `<li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div>
+                                <strong style="color: #16a34a; display: block; margin-bottom: 0.5rem;">WANT TO</strong>
+                                <ul style="list-style: none; padding: 0;">
+                                    ${workbookData.followThrough.wantTo.map(item => `<li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        // Navigation functions
+        function nextStep() {
+            if (currentStep === 2) {
+                // Moving from step 2 (general goals) to step 3 (kanban)
+                populateKanbanBoard();
+            }
+            
+            if (currentStep < totalSteps) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                
+                if (currentStep === 3) {
+                    populateKanbanBoard();
+                }
+                if (currentStep === 7) {
+                    generateSummary();
+                }
+                
+                updateProgress();
+                updateStepIndicators();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateProgress();
+                updateStepIndicators();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        // Create step indicators
+        function createStepIndicators() {
+            const nav = document.getElementById('stepNav');
+            for (let i = 0; i <= totalSteps; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'step-indicator';
+                if (i === 0) indicator.classList.add('active');
+                indicator.onclick = () => goToStep(i);
+                nav.appendChild(indicator);
+            }
+        }
+
+        // Update step indicators
+        function updateStepIndicators() {
+            const indicators = document.querySelectorAll('.step-indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentStep) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        // Go to specific step
+        function goToStep(step) {
+            if (step <= currentStep || step === currentStep + 1) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep = step;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateProgress();
+                updateStepIndicators();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Export to PDF
+        async function exportToPDF() {
+            const { jsPDF } = window.jspdf;
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.classList.add('active');
+            
+            try {
+                const doc = new jsPDF('p', 'mm', 'a4');
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                const margin = 15;
+                let yPos = margin;
+                
+                // Title
+                doc.setFontSize(24);
+                doc.setTextColor(26, 60, 36);
+                doc.text('GOAL SETTING PLAYBOOK', margin, yPos);
+                yPos += 15;
+                
+                // Values
+                doc.setFontSize(16);
+                doc.text('Your Core Values', margin, yPos);
+                yPos += 8;
+                
+                doc.setFontSize(12);
+                doc.setTextColor(35, 37, 41);
+                workbookData.values.forEach(value => {
+                    doc.text(`• ${value}`, margin + 5, yPos);
+                    yPos += 6;
+                });
+                yPos += 10;
+                
+                // Goals
+                doc.setFontSize(16);
+                doc.setTextColor(26, 60, 36);
+                doc.text('Your Goals', margin, yPos);
+                yPos += 8;
+                
+                doc.setFontSize(12);
+                doc.setTextColor(35, 37, 41);
+                Object.entries(workbookData.goals).forEach(([value, goals]) => {
+                    doc.setFont(undefined, 'bold');
+                    doc.text(value, margin + 5, yPos);
+                    yPos += 6;
+                    doc.setFont(undefined, 'normal');
+                    
+                    goals.forEach(goal => {
+                        const lines = doc.splitTextToSize(`  - ${goal}`, pageWidth - margin * 2 - 10);
+                        lines.forEach(line => {
+                            if (yPos > pageHeight - margin) {
+                                doc.addPage();
+                                yPos = margin;
+                            }
+                            doc.text(line, margin + 5, yPos);
+                            yPos += 6;
+                        });
+                    });
+                    yPos += 5;
+                });
+                
+                // Assessment
+                if (workbookData.assessment.selectedGoal) {
+                    if (yPos > pageHeight - 80) {
+                        doc.addPage();
+                        yPos = margin;
+                    }
+                    
+                    yPos += 10;
+                    doc.setFontSize(16);
+                    doc.setTextColor(26, 60, 36);
+                    doc.text('Assessment', margin, yPos);
+                    yPos += 8;
+                    
+                    doc.setFontSize(11);
+                    doc.setTextColor(35, 37, 41);
+                    doc.setFont(undefined, 'bold');
+                    doc.text(`Goal: ${workbookData.assessment.selectedGoal}`, margin + 5, yPos);
+                    yPos += 8;
+                    doc.setFont(undefined, 'normal');
+                    
+                    ['start', 'stop', 'continue'].forEach(key => {
+                        const text = workbookData.assessment[key];
+                        if (text) {
+                            doc.setFont(undefined, 'bold');
+                            doc.text(`${key.toUpperCase()}:`, margin + 5, yPos);
+                            yPos += 6;
+                            doc.setFont(undefined, 'normal');
+                            
+                            const lines = doc.splitTextToSize(text, pageWidth - margin * 2 - 10);
+                            lines.forEach(line => {
+                                if (yPos > pageHeight - margin) {
+                                    doc.addPage();
+                                    yPos = margin;
+                                }
+                                doc.text(line, margin + 10, yPos);
+                                yPos += 5;
+                            });
+                            yPos += 5;
+                        }
+                    });
+                }
+                
+                // Save
+                doc.save('Goal-Setting-Playbook.pdf');
+            } catch (error) {
+                console.error('PDF export error:', error);
+                alert('Error creating PDF. Please try PNG export instead.');
+            } finally {
+                loadingOverlay.classList.remove('active');
+            }
+        }
+
+        // Export to PNG
+        async function exportToPNG() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.classList.add('active');
+            
+            try {
+                const summaryElement = document.getElementById('summaryContent');
+                const canvas = await html2canvas(summaryElement, {
+                    backgroundColor: '#efebe5',
+                    scale: 2,
+                    logging: false,
+                    useCORS: true
+                });
+                
+                canvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'Goal-Setting-Playbook.png';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    loadingOverlay.classList.remove('active');
+                });
+            } catch (error) {
+                console.error('PNG export error:', error);
+                alert('Error creating PNG. Please try again.');
+                loadingOverlay.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
